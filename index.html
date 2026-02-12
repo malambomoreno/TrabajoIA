@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de Reservas Pro - Gestión completa de reservas para empresas de servicios">
+    <meta name="theme-color" content="#667eea">
+    <title>Reservas Pro | Sistema de Gestión</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js para gráficas -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ============================================
+         PANTALLA DE LOGIN
+         ============================================ -->
+    <!-- Contenedor principal de la pantalla de inicio de sesión -->
+    <!-- Visible solo cuando no hay usuario autenticado -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-card">
+            <!-- Logo -->
+            <div class="login-logo">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+            
+            <!-- Título -->
+            <h1 class="login-title">Reservas Pro</h1>
+            <p class="login-subtitle">Sistema de gestión de reservas</p>
+            
+            <!-- Formulario de Login -->
+            <form id="loginForm" class="mt-8 space-y-5">
+                <div class="form-group">
+                    <label class="form-label" for="loginEmail">Correo electrónico</label>
+                    <div class="form-input-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="loginEmail" required 
+                               class="form-input" placeholder="usuario@ejemplo.com">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="loginPassword">Contraseña</label>
+                    <div class="form-input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" required 
+                               class="form-input" placeholder="••••••••">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-lg btn-block mt-6">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Iniciar Sesión</span>
+                </button>
+            </form>
+            
+            <!-- Link de registro -->
+            <div class="mt-6 text-center">
+                <p class="text-gray-600">¿No tienes cuenta?</p>
+                <button onclick="showRegister()" class="text-purple-600 hover:text-purple-800 font-semibold mt-1 transition-colors">
+                    Regístrate aquí
+                </button>
+            </div>
+            
+            <!-- Cuentas de prueba -->
+            <div class="test-accounts">
+                <p class="test-accounts-title">Cuentas de prueba</p>
+                <div class="test-account-item">
+                    <span class="test-account-role">Administrador:</span>
+                    <span class="test-account-creds">admin@test.com / admin123</span>
+                </div>
+                <div class="test-account-item">
+                    <span class="test-account-role">Operador:</span>
+                    <span class="test-account-creds">operador@test.com / operador123</span>
+                </div>
+                <div class="test-account-item">
+                    <span class="test-account-role">Cliente:</span>
+                    <span class="test-account-creds">cliente@test.com / cliente123</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         PANTALLA DE REGISTRO
+         ============================================ -->
+    <!-- Contenedor de registro de nuevos clientes -->
+    <!-- Inicialmente oculto, se muestra al hacer clic en "Regístrate aquí" -->
+    <div id="registerScreen" class="login-container hidden">
+        <div class="login-card">
+            <!-- Logo -->
+            <div class="login-logo" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                <i class="fas fa-user-plus"></i>
+            </div>
+            
+            <!-- Título -->
+            <h1 class="login-title" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Crear Cuenta
+            </h1>
+            <p class="login-subtitle">Regístrate como cliente</p>
+            
+            <!-- Formulario de Registro -->
+            <form id="registerForm" class="mt-8 space-y-5">
+                <div class="form-group">
+                    <label class="form-label" for="registerName">Nombre completo</label>
+                    <div class="form-input-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="registerName" required 
+                               class="form-input" placeholder="Juan Pérez">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="registerEmail">Correo electrónico</label>
+                    <div class="form-input-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="registerEmail" required 
+                               class="form-input" placeholder="usuario@ejemplo.com">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="registerPhone">Teléfono</label>
+                    <div class="form-input-icon">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="registerPhone" required 
+                               class="form-input" placeholder="+1 234 567 890">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="registerPassword">Contraseña</label>
+                    <div class="form-input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="registerPassword" required minlength="6"
+                               class="form-input" placeholder="Mínimo 6 caracteres">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-success btn-lg btn-block mt-6">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Registrarse</span>
+                </button>
+            </form>
+            
+            <!-- Link para volver -->
+            <div class="mt-6 text-center">
+                <button onclick="showLogin()" class="text-gray-600 hover:text-gray-800 font-medium transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i>Volver al inicio de sesión
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         APLICACIÓN PRINCIPAL
+         ============================================ -->
+    <!-- Contenedor principal de la aplicación (post-login) -->
+    <!-- Contiene sidebar, header y área de contenido dinámico -->
+    <!-- Visible solo cuando el usuario ha iniciado sesión -->
+    <div id="mainApp" class="hidden">
+        <!-- Sidebar -->
+        <!-- Barra lateral de navegación con menú dinámico según el rol -->
+        <aside class="sidebar">
+            <!-- Header del Sidebar -->
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <div class="sidebar-brand-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="sidebar-brand-text">
+                        <h2>Reservas Pro</h2>
+                        <span id="userRole">Cargando...</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Menú de Navegación -->
+            <!-- Se genera dinámicamente según el rol del usuario (admin, operador, cliente) -->
+            <nav class="sidebar-nav">
+                <div class="sidebar-nav-section">
+                    <p class="sidebar-nav-title">Menú Principal</p>
+                    <ul class="sidebar-menu" id="sidebarMenu">
+                        <!-- Se genera dinámicamente desde JavaScript -->
+                    </ul>
+                </div>
+            </nav>
+            
+            <!-- Footer del Sidebar - Usuario -->
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-user-avatar" id="userAvatar">
+                        <!-- Inicial del usuario -->
+                    </div>
+                    <div class="sidebar-user-info">
+                        <h4 id="userName">Cargando...</h4>
+                        <p id="userEmail">cargando@test.com</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="btn btn-danger btn-block btn-sm">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <!-- Área principal que contiene el header y el contenido dinámico de cada vista -->
+        <div class="main-wrapper">
+            <!-- Header -->
+            <header class="main-header">
+                <h1 id="pageTitle" class="main-header-title">Dashboard</h1>
+                
+                <div class="main-header-actions">
+                    <!-- Fecha y Hora -->
+                    <div class="header-time">
+                        <p id="currentDate" class="date">Cargando...</p>
+                        <p id="currentTime" class="time">--:--</p>
+                    </div>
+                    
+                    <!-- Botón de Notificaciones -->
+                    <button onclick="toggleNotifications()" class="btn-icon" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span id="notificationBadge" class="notification-badge hidden">0</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Área de Contenido -->
+            <!-- Contenedor dinámico donde se renderizan las diferentes vistas (dashboard, reservas, etc.) -->
+            <main id="contentArea" class="main-content">
+                <!-- Las vistas se cargan dinámicamente aquí -->
+            </main>
+        </div>
+    </div>
+
+    <!-- ============================================
+         PANEL DE NOTIFICACIONES
+         ============================================ -->
+    <!-- Panel deslizable que muestra notificaciones del sistema -->
+    <!-- Se activa/desactiva al hacer clic en el icono de campana -->
+    <div id="notificationsPanel" class="notifications-panel">
+        <div class="notifications-header">
+            <h3>Notificaciones</h3>
+            <button onclick="markAllNotificationsAsRead()" class="text-sm text-purple-600 hover:text-purple-800">
+                Marcar todo como leído
+            </button>
+        </div>
+        <div id="notificationsList" class="notifications-list">
+            <!-- Se genera dinámicamente -->
+        </div>
+    </div>
+
+    <!-- ============================================
+         MODAL GLOBAL
+         ============================================ -->
+    <!-- Modal reutilizable para mostrar formularios y detalles -->
+    <!-- Se cierra al hacer clic fuera del contenido -->
+    <div id="modalOverlay" class="modal-overlay" onclick="closeModalOnOverlay(event)">
+        <div class="modal-container" onclick="event.stopPropagation()">
+            <div id="modalContent">
+                <!-- Contenido del modal se carga dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         CONTENEDOR DE TOASTS
+         ============================================ -->
+    <!-- Contenedor de notificaciones temporales (toasts) -->
+    <!-- Muestra mensajes de éxito, error, advertencia e información -->
+    <div id="toastContainer" class="toast-container">
+        <!-- Los toasts se generan dinámicamente -->
+    </div>
+
+    <!-- ============================================
+         SCRIPTS
+         ============================================ -->
+    <script src="app.js"></script>
+</body>
+</html>
